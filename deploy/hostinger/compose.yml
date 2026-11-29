@@ -75,11 +75,12 @@ services:
       args:
         VITE_API_BASE_URL: ${PUBLIC_API_BASE_URL}
     ports:
-      - "8082:80"
-      - "8084:3001"
-      - "8085:3002"
-      - "8086:3003"
-      - "8087:3004"
+      # Public TLS listeners are managed by /opt/coco-admin-https.
+      - "127.0.0.1:18082:80"
+      - "127.0.0.1:18084:3001"
+      - "127.0.0.1:18085:3002"
+      - "127.0.0.1:18086:3003"
+      - "127.0.0.1:18087:3004"
     volumes:
       - ../../nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
